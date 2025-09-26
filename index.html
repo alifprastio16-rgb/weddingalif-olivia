@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Undangan Pernikahan Alif & Olivia</title>
+  <meta name="description" content="Dengan memohon rahmat dan ridho Allah SWT, kami mengundang Anda ke pernikahan kami. Klik untuk membuka undangan digital.">
+
+  <style>
+    body, html {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      width: 100%;
+      overflow: hidden;
+      font-family: Arial, sans-serif;
+    }
+
+    .cover {
+      position: relative;
+      width: 100%;
+      height: 100vh;
+    }
+
+    iframe {
+      border: none;
+      width: 100%;
+      height: 100%;
+    }
+
+    .overlay {
+      position: absolute;
+      bottom: 30px;
+      left: 50%;
+      transform: translateX(-50%);
+      text-align: center;
+      color: #280F91; /* 👉 warna teks sama dengan tombol */
+    }
+
+    .btn {
+      margin-top: 10px;
+      padding: 12px 30px;
+      font-size: 1rem;
+      color: #fff;
+      background-color: #280F91;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(40,15,145,0.6); }
+      70% { box-shadow: 0 0 0 20px rgba(40,15,145,0); }
+      100% { box-shadow: 0 0 0 0 rgba(40,15,145,0); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Canva embed cover -->
+  <div class="cover">
+    <iframe src="https://www.canva.com/design/DAG0AmUoSQ0/zUZcm_FPOsEfKQzWwYgv3A/view?embed" allowfullscreen></iframe>
+
+    <!-- Overlay tombol -->
+    <div class="overlay">
+      <h2 id="namaTamu">Dear Guest</h2>
+      <button class="btn" id="openInvitation">Open Invitation</button>
+    </div>
+  </div>
+
+  <!-- Audio -->
+  <audio id="bgMusic" 
+         src="https://dl.dropboxusercontent.com/scl/fi/stdplf22dqshr471ks6p6/Music.mp3.mp3?rlkey=m98murv6bdyzdh67rcdenmq9q&st=kmejdxan" 
+         preload="auto" loop></audio>
+
+  <script>
+    // Nama tamu dari URL
+    const params = new URLSearchParams(window.location.search);
+    const nama = params.get('nama');
+    if (nama) {
+      document.getElementById('namaTamu').textContent = `Dear ${nama}`;
+    }
+
+    // Klik tombol open invitation
+    document.getElementById('openInvitation').addEventListener('click', () => {
+      const audio = document.getElementById('bgMusic');
+      audio.muted = false;
+      audio.play().catch(err => console.log("Autoplay error:", err));
+
+      // Buka undangan di TAB BARU
+      window.open('https://templateghibli.my.canva.site/wedding-alif-olvia', '_blank');
+    });
+  </script>
+
+</body>
+</html>
